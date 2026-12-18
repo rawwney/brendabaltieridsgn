@@ -371,6 +371,10 @@ clientBundle = clientBundle.replace(
   'p=[`malhafil`,`vistas-do-itaqueri`,`casamar`,`guru-spirit-folder`,`guru-spirit-packaging`,`ryzon`,`sadhu-morning-evening-night`,`deposito-23`,`vies`,`labirinto-noir`].includes(o.slug)',
 );
 clientBundle = clientBundle.replace(
+  '(0,u.jsx)(`div`,{className:`popup-slides ',
+  'o.slug===`casamar`&&(0,u.jsx)(`a`,{className:`behance-case-link`,href:`/casamar/`,target:`_blank`,rel:`noopener`,children:i===`pt`?`Visitar o site da pousada`:`Visit the guesthouse website`}),(0,u.jsx)(`div`,{className:`popup-slides ',
+);
+clientBundle = clientBundle.replace(
   'o.behanceUrl&&(0,u.jsx)(`a`,{className:`behance-case-link`',
   'o.behanceUrl&&![`ryzon`,`guru-spirit-packaging`,`vies`].includes(o.slug)&&(0,u.jsx)(`a`,{className:`behance-case-link`',
 );
