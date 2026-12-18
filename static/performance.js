@@ -583,8 +583,22 @@
     });
   }
 
+  // Kept in memory only, so closing the brief by accident does not lose it.
+  let briefDraft = null;
+
   function openProjectContactModal() {
     const english = document.documentElement.lang.startsWith('en');
+    const showDialog = (target) => {
+      const brandCursor = document.querySelector('body > .brand-cursor');
+      if (
+        brandCursor &&
+        window.matchMedia('(hover:hover) and (pointer:fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion:reduce)').matches
+      ) {
+        target.append(brandCursor);
+      }
+      if (!target.open) target.showModal();
+    };
     let dialog = document.querySelector('.hero-contact-dialog');
     if (!dialog) {
       dialog = document.createElement('dialog');
@@ -597,6 +611,11 @@
         const brandCursor = dialog.querySelector(':scope > .brand-cursor');
         if (brandCursor) document.body.prepend(brandCursor);
       });
+    }
+    // A brief still being sent keeps its form, so reopening cannot send it twice.
+    if (dialog.dataset.sending === 'true') {
+      showDialog(dialog);
+      return;
     }
     const copy = english
       ? {
@@ -618,6 +637,7 @@
         sentDetail: 'Thank you! Your project details were sent successfully.',
         sendError: 'Unable to send right now. Please try again or use WhatsApp.',
         required: 'Required fields',
+        blank: 'Please fill out this field.',
         serviceOptions: ['Branding', 'Visual Identity', 'Social Media Design', 'UX / UI Design', 'Packaging / Editorial', 'Other'],
       }
       : {
@@ -639,6 +659,7 @@
         sentDetail: 'Obrigada! As informações do seu projeto foram enviadas com sucesso.',
         sendError: 'Não foi possível enviar agora. Tente novamente ou use o WhatsApp.',
         required: 'Campos obrigatórios',
+        blank: 'Preencha este campo.',
         serviceOptions: ['Branding', 'Identidade Visual', 'Design para Redes Sociais', 'UX / UI Design', 'Embalagens / Editorial', 'Outro'],
       };
     const carriedCursor = dialog.querySelector(':scope > .brand-cursor');
@@ -756,9 +777,45 @@
     feedback.hidden = true;
     actions.append(required, feedback, submit);
     form.append(honeypot, fields, actions);
+
+    if (briefDraft) {
+      name.value = briefDraft.name;
+      emailInput.value = briefDraft.email;
+      phone.value = briefDraft.phone;
+      service.selectedIndex = briefDraft.service;
+      details.value = briefDraft.details;
+    }
+    form.addEventListener('input', () => {
+      name.setCustomValidity('');
+      details.setCustomValidity('');
+      briefDraft = {
+        name: name.value,
+        email: emailInput.value,
+        phone: phone.value,
+        service: service.selectedIndex,
+        details: details.value,
+      };
+    });
+    const showFeedback = (message, stateClass) => {
+      feedback.textContent = message;
+      feedback.classList.add(stateClass);
+      feedback.hidden = false;
+      // The message sits below the button and would stay out of view on phones.
+      requestAnimationFrame(() => actions.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    };
+    const resetForm = () => {
+      form.reset();
+      service.selectedIndex = 0;
+      briefDraft = null;
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      [name, details].forEach((field) => {
+        field.setCustomValidity(field.value.trim() ? '' : copy.blank);
+      });
       if (!form.reportValidity()) return;
+      dialog.dataset.sending = 'true';
       submit.disabled = true;
       submit.textContent = copy.sending;
       feedback.hidden = true;
@@ -766,10 +823,8 @@
 
       try {
         if (honeypot.value) {
-          form.reset();
-          feedback.textContent = copy.sentDetail;
-          feedback.classList.add('is-success');
-          feedback.hidden = false;
+          resetForm();
+          showFeedback(copy.sentDetail, 'is-success');
           submit.textContent = copy.sent;
           return;
         }
@@ -798,30 +853,20 @@
         const result = await response.json().catch(() => null);
         if (!response.ok || result?.success !== 'true') throw new Error('Brief delivery failed.');
 
-        form.reset();
-        feedback.textContent = copy.sentDetail;
-        feedback.classList.add('is-success');
-        feedback.hidden = false;
+        resetForm();
+        showFeedback(copy.sentDetail, 'is-success');
         submit.textContent = copy.sent;
       } catch {
-        feedback.textContent = copy.sendError;
-        feedback.classList.add('is-error');
-        feedback.hidden = false;
+        showFeedback(copy.sendError, 'is-error');
         submit.disabled = false;
         submit.textContent = `${copy.submit} ↗`;
+      } finally {
+        delete dialog.dataset.sending;
       }
     });
     shell.append(top, title, whatsapp, form);
     dialog.append(shell);
-    const brandCursor = document.querySelector('body > .brand-cursor');
-    if (
-      brandCursor &&
-      window.matchMedia('(hover:hover) and (pointer:fine)').matches &&
-      !window.matchMedia('(prefers-reduced-motion:reduce)').matches
-    ) {
-      dialog.append(brandCursor);
-    }
-    if (!dialog.open) dialog.showModal();
+    showDialog(dialog);
     requestAnimationFrame(() => name.focus({ preventScroll: true }));
   }
 
