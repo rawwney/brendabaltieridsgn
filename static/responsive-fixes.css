@@ -2530,7 +2530,7 @@ section.skills,
 
 /* Match the three two-image modules from the original Behance case study:
    apparel (30–31), cups (36–37) and lanyards (39–40). The four 3D renders
-   sit at positions 4–7 and are laid out below as a two-by-two module. */
+   sit at positions 12–15 and are laid out below as a two-by-two module. */
 @media (min-width: 761px) {
   .popup-slides-stacked:has(> .popup-slide img[src*="/sadhu-morning-"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4381,4 +4381,208 @@ html.brand-cursor-ready .render-view, html.brand-cursor-ready .render-view * { c
     grid-column: 1 / -1 !important;
   }
   .render-tile-hint { right: 6px; bottom: 6px; padding: 7px 9px; font-size: 12px; }
+}
+
+/* The ten smaller services are buttons that open a short description. */
+.services-extras li { position: relative; }
+
+.services-extras li > button {
+  width: 100%;
+  padding: 0 28px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.services-extras li > button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.services-extras li > button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: clamp(14px, 1.6vw, 26px);
+  width: 13px;
+  height: 13px;
+  margin-top: -6.5px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+.services-extras li > button:focus-visible { outline: none; }
+
+/* The whole card of a main service opens its description. */
+.services-grid article { position: relative; }
+
+.services-grid .service-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.services-grid .service-open::after {
+  content: "";
+  position: absolute;
+  top: clamp(24px, 2.6vw, 46px);
+  right: clamp(24px, 2.6vw, 46px);
+  width: 19px;
+  height: 19px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat;
+}
+
+.services-grid .service-open:focus-visible { outline: 3px solid var(--white); outline-offset: -6px; }
+.services-extras li:has(> button:focus-visible) { outline: 3px solid var(--white); outline-offset: -5px; }
+
+.service-dialog {
+  --popup-body-font: "inter-18pt", "Inter", sans-serif;
+  width: min(880px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(22px, 4vw, 56px);
+  border: 1px solid var(--line);
+  background: var(--ink);
+  color: var(--white);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.service-dialog::backdrop { background: rgb(0 0 0 / .8); }
+
+@media (hover: hover) and (pointer: fine) {
+  html.brand-cursor-ready .service-dialog,
+  html.brand-cursor-ready .service-dialog * { cursor: none !important; }
+  .service-dialog > .brand-cursor { z-index: 4; }
+}
+
+.service-dialog button { border: 0; border-radius: 0; cursor: pointer; }
+
+.service-dialog-close {
+  float: right;
+  min-height: 44px;
+  margin: 0 0 12px 20px;
+  padding: 10px 16px;
+  background: var(--acid);
+  color: var(--ink);
+  font: 600 15px/1 var(--popup-body-font);
+}
+
+.service-dialog h2 {
+  margin: 0;
+  font: 800 clamp(34px, 5.6vw, 68px)/.95 var(--font-idv);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.service-dialog-copy {
+  clear: both;
+  max-width: 62ch;
+  padding-top: clamp(20px, 2.6vw, 34px);
+  font-family: var(--popup-body-font);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.service-dialog-copy p { margin: 0; }
+.service-dialog-copy p + p { margin-top: 1em; }
+.service-dialog-copy .service-dialog-lead { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.45; }
+
+.service-dialog h3 {
+  margin: clamp(28px, 3.4vw, 44px) 0 14px;
+  font: 600 16px/1.3 var(--popup-body-font);
+}
+
+.service-dialog-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-dialog-projects button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 500 15px/1.3 var(--popup-body-font);
+  text-align: left;
+}
+
+.service-dialog-projects img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.service-dialog-projects button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+.service-dialog-contact {
+  min-height: 52px;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  padding: 14px 24px;
+  background: var(--acid);
+  color: var(--ink);
+  font: 600 17px/1.1 var(--popup-body-font);
+}
+
+.service-dialog-contact:hover, .service-dialog-close:hover { background: var(--white); }
+.service-dialog :is(button):focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .service-dialog-projects { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .service-dialog-projects button { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 14px; }
+  .service-dialog-projects img { margin: 0; }
+  .service-dialog-contact { width: 100%; }
+}
+
+/* Every dialog uses the same scrollbar as the page and the project popup. */
+.service-dialog,
+.hero-contact-dialog,
+.tag-popup {
+  scrollbar-color: var(--acid) #171717;
+  scrollbar-width: thin;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-dialog,
+  .hero-contact-dialog,
+  .tag-popup { scrollbar-color: var(--acid) var(--ink); }
+}
+
+@supports not (scrollbar-width: thin) {
+  .service-dialog::-webkit-scrollbar,
+  .hero-contact-dialog::-webkit-scrollbar,
+  .tag-popup::-webkit-scrollbar { width: 14px; height: 14px; }
+
+  .service-dialog::-webkit-scrollbar-track,
+  .hero-contact-dialog::-webkit-scrollbar-track,
+  .tag-popup::-webkit-scrollbar-track { background: var(--ink); border-left: 1px solid #ffffff38; }
+
+  .service-dialog::-webkit-scrollbar-thumb,
+  .hero-contact-dialog::-webkit-scrollbar-thumb,
+  .tag-popup::-webkit-scrollbar-thumb { background: var(--acid); border: 3px solid var(--ink); border-radius: 0; }
 }

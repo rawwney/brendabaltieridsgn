@@ -1016,6 +1016,166 @@
     }
   }
 
+  // The four main services, in the order of the cards.
+  const MAIN_SERVICE_DETAILS = [
+    {
+      pt: ['Branding', 'Antes do logotipo vem a conversa: para quem é a marca, o que ela promete e do que precisa se afastar. Dali sai o conceito. Depois vêm a direção visual e o guia de marca.', 'A Labirinto Noir precisava parecer exclusiva sem perder a energia da noite. O fundo escuro, as cores vibrantes e a tipografia expressiva saíram dessa tensão.'],
+      en: ['Branding', 'Before the logo comes the conversation: who the brand is for, what it promises and what it needs to move away from. The concept comes from there. Then come the visual direction and the brand guidelines.', 'Labirinto Noir had to feel exclusive without losing the energy of the night. The dark background, vibrant colors and expressive type came from that tension.'],
+      projects: ['LABIRINTO NOIR', 'CASAMAR', 'VIÉS / LIBERDADE SEM RÓTULOS'],
+    },
+    {
+      pt: ['Identidade Visual', 'O logotipo é só uma parte. Defino também a tipografia, as cores e as regras de uso, para a marca continuar a mesma no cartão, na sacola e na tela, com qualquer fornecedor.', 'Na Vistas do Itaqueri, o símbolo é o perfil da serra desenhado em um traço contínuo. A paleta vem dos tons da paisagem.'],
+      en: ['Visual identity', 'The logo is only one part. I also define typography, colors and usage rules, so the brand stays the same on the card, the bag and the screen, with any supplier.', 'For Vistas do Itaqueri, the symbol is the outline of the mountain range drawn in one continuous line. The palette comes from the tones of the landscape.'],
+      projects: ['VISTAS DO ITAQUERI', 'RYZON', 'CASAMAR'],
+    },
+    {
+      pt: ['Embalagens', 'Uma embalagem precisa funcionar na prateleira, na mão e na gráfica. Começo pelo layout, confiro em 3D como ela dobra e fecha, e entrego a faca pronta para produção.', 'Na Sadhu, cada linha tem seu papel e suas cores. Quatro mascotes com o mesmo traço mantêm tudo na mesma família.'],
+      en: ['Packaging', 'Packaging has to work on the shelf, in the hand and at the printer. I start with the layout, check in 3D how it folds and closes, and deliver dielines ready for production.', 'At Sadhu, each line has its own paper and colors. Four mascots drawn in the same style keep everything in the same family.'],
+      projects: ['MORNING / EVENING / NIGHT', 'GURU SPIRIT / PACKAGING'],
+    },
+    {
+      pt: ['Design para Redes Sociais', 'Um post bonito sozinho não sustenta um perfil. Defino cores, composição e modelos que se repetem de propósito, para sua equipe publicar sem inventar uma cara nova a cada assunto.', 'Na EPJ Corrida, as cores sólidas da marca e uma estrutura adaptável guiam os conteúdos de esporte e saúde e as datas comemorativas.'],
+      en: ['Social media design', 'One good-looking post does not hold a profile together. I define colors, composition and templates that repeat on purpose, so your team can publish without inventing a new look for every topic.', 'For EPJ Corrida, the brand’s solid colors and an adaptable structure guide sports and health content and special dates.'],
+      projects: ['EPJ CORRIDA', 'MALHAFIL', 'GRUPO PIRASA'],
+    },
+  ];
+
+  // The ten smaller services. Each opens a short description, one real example
+  // and the projects that show it. Titles must match the project titles.
+  const SERVICE_DETAILS = [
+    {
+      pt: ['Direção de Arte', 'É decidir, antes do layout, que imagem, que cor e que letra contam essa história. Sem isso, cada peça sai com uma cara. Com isso, outra pessoa consegue continuar o trabalho e ele segue parecendo da sua marca.', 'Na Malhafil, Dia dos Namorados, Dia dos Pais e Black Friday tiveram climas diferentes. A marca era reconhecível em todos.'],
+      en: ['Art direction', 'It means deciding, before layout, which image, color and type tell this story. Without it, every piece looks like a different brand. With it, someone else can carry on the work and it still looks like yours.', 'For Malhafil, Valentine’s Day, Father’s Day and Black Friday each had a different mood. The brand was recognizable in all of them.'],
+      projects: ['MALHAFIL', 'GURU SPIRIT / FOLDER', 'AGÊNCIA TRÊES / CARNAVAL'],
+    },
+    {
+      pt: ['Tipografia', 'A letra dá o tom antes de alguém ler a frase. Escolho famílias, pesos e tamanhos com a cara da marca, e confiro se continuam legíveis no tamanho em que vão ser usados.', 'A Labirinto Noir é uma casa noturna. Ali a letra cria o clima primeiro e organiza a informação logo depois.'],
+      en: ['Typography', 'Type sets the tone before anyone reads the sentence. I choose typefaces, weights and sizes that look like the brand, and check that they stay readable at the size they will be used.', 'Labirinto Noir is a nightclub. There, the type sets the mood first and organizes the information right after.'],
+      projects: ['LABIRINTO NOIR', 'RYZON', 'VISTAS DO ITAQUERI'],
+    },
+    {
+      pt: ['Impressos', 'Na tela, tudo parece certo. No papel entram a dobra, o acabamento e a distância de quem lê, e eu conto com eles desde o layout. Faço cartão de visitas, folder, sacola e outras peças.', 'A assinatura da Ryzon tinha ruídos. Redesenhei o logotipo e levei para o cartão, a sacola e outros impressos.'],
+      en: ['Print design', 'On screen, everything looks right. On paper you get folds, finishing and reading distance, and I plan for them from the layout on. I design business cards, brochures, bags and other pieces.', 'Ryzon’s logo had visual noise. I redesigned it and took it to the business card, the bag and other printed pieces.'],
+      projects: ['RYZON', 'GURU SPIRIT / FOLDER', 'LABIRINTO NOIR'],
+    },
+    {
+      pt: ['Embalagens', 'Uma caixa só ou a linha inteira. Organizo as versões para a pessoa achar a sua sem comparar uma por uma, e entrego a faca pronta para produção.', 'Na Sadhu, as opções pareciam iguais no ponto de venda. Agora a escolha é pelo momento: Morning, Evening ou Night.'],
+      en: ['Packaging', 'A single box or the whole line. I organize the versions so people can find theirs without comparing them one by one, and deliver dielines ready for production.', 'At Sadhu, the options looked the same at the point of sale. Now people choose by moment: Morning, Evening or Night.'],
+      projects: ['MORNING / EVENING / NIGHT', 'GURU SPIRIT / PACKAGING'],
+    },
+    {
+      pt: ['Mockups 3D', 'Você vê o produto pronto antes de pagar a impressão. Se a proporção estiver errada, ainda dá para corrigir no arquivo. E as imagens ficam para você apresentar e divulgar.', 'Na linha da Sadhu, as embalagens abrem em vídeo e mostram até a parte de dentro.'],
+      en: ['3D mockups', 'You see the finished product before paying for print. If the proportions are off, there is still time to fix the file. And you keep the images to present and promote it.', 'For the Sadhu line, the packs open on video and even show the inside.'],
+      projects: ['MORNING / EVENING / NIGHT', 'GURU SPIRIT / PACKAGING'],
+    },
+    {
+      pt: ['Mídias Sociais', 'Se o perfil recomeça do zero todo mês, falta uma estrutura. Crio a direção de arte e modelos que se adaptam ao assunto, do post institucional à data comemorativa.', 'O Grupo Pirasa fala de serviços, mobilidade e responsabilidade ambiental. O tema muda e a marca continua a mesma.'],
+      en: ['Social media', 'If the profile starts from scratch every month, it is missing a structure. I create the art direction and templates that adapt to the topic, from corporate posts to special dates.', 'Grupo Pirasa talks about services, mobility and environmental responsibility. The topic changes and the brand stays the same.'],
+      projects: ['GRUPO PIRASA', 'EPJ CORRIDA', 'DEPÓSITO 23'],
+    },
+    {
+      pt: ['IA Generativa', 'Uso IA como apoio, para criar imagens difíceis de fotografar ou de encontrar prontas. A ideia, a escolha e o acabamento passam por mim.', 'A Fluis é uma clínica de saúde auditiva. Com apoio de IA, criei ilustrações para explicar assuntos técnicos aos pacientes.'],
+      en: ['Generative AI', 'I use AI as support, to create images that are hard to photograph or to find ready-made. The idea, the selection and the finishing go through me.', 'Fluis is a hearing-health clinic. With AI support, I created illustrations to explain technical topics to patients.'],
+      projects: ['FLUIS', 'MALHAFIL', 'AGÊNCIA TRÊES / CARNAVAL'],
+    },
+    {
+      pt: ['Editorial', 'Quando há muita informação, alguém precisa decidir o que vem primeiro. Cuido da hierarquia e do ritmo das páginas para a pessoa achar o que procura sem ler tudo.', 'O folder da Guru Spirit foi feito para distribuidores em um evento do setor. A carta de produtos precisava ser fácil de percorrer.'],
+      en: ['Editorial design', 'When there is a lot of information, someone has to decide what comes first. I take care of hierarchy and page rhythm so people find what they need without reading everything.', 'The Guru Spirit brochure was made for distributors at an industry event. The product range had to be easy to browse.'],
+      projects: ['GURU SPIRIT / FOLDER', 'VISTAS DO ITAQUERI'],
+    },
+    {
+      pt: ['Motion Design', 'Animo quando o movimento explica alguma coisa: como a embalagem abre, como o logotipo se comporta, o que ler primeiro. Serve para marca, post e produto.', 'A VIÉS fala de liberdade sem rótulos, e a marca não fica parada. O movimento faz parte da identidade.'],
+      en: ['Motion design', 'I animate when movement explains something: how the pack opens, how the logo behaves, what to read first. It works for brands, posts and products.', 'VIÉS is about freedom without labels, and the brand does not stand still. Movement is part of the identity.'],
+      projects: ['VIÉS / LIBERDADE SEM RÓTULOS', 'EPJ CORRIDA', 'MORNING / EVENING / NIGHT'],
+    },
+    {
+      pt: ['Tratamento de Imagem', 'Uma foto do fornecedor, outra do celular, outra do estúdio. Juntas, parecem de três marcas. Eu recorto, trato e padronizo até parecerem de uma só.', 'Na Depósito 23, padronizei as imagens de produto e apliquei a tag da marca.'],
+      en: ['Image retouching', 'One photo from the supplier, one from a phone, one from the studio. Together, they look like three brands. I cut out, retouch and standardize them until they look like one.', 'For Depósito 23, I standardized the product images and applied the brand tag.'],
+      projects: ['DEPÓSITO 23', 'MALHAFIL'],
+    },
+  ];
+
+  function openServiceDetail(service) {
+    const english = document.documentElement.lang.startsWith('en');
+    const [name, description, example] = english ? service.en : service.pt;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'service-dialog';
+    dialog.setAttribute('aria-labelledby', 'service-dialog-title');
+    const make = (tag, className, text) => {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    };
+    const close = make('button', 'service-dialog-close', english ? 'Close' : 'Fechar');
+    close.type = 'button';
+    close.addEventListener('click', () => dialog.close());
+    const title = make('h2', '', name);
+    title.id = 'service-dialog-title';
+    const copy = make('div', 'service-dialog-copy');
+    copy.append(make('p', 'service-dialog-lead', description), make('p', '', example));
+
+    const list = make('ul', 'service-dialog-projects');
+    service.projects.forEach((projectTitle) => {
+      const project = [...document.querySelectorAll('.project')].find((item) => (
+        item.querySelector('.project-title')?.textContent.trim().startsWith(projectTitle)
+      ));
+      const opener = project?.querySelector('.project-open');
+      if (!opener) return;
+      const item = make('li');
+      const button = make('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', opener.getAttribute('aria-label') || projectTitle);
+      const cover = project.querySelector('img');
+      if (cover) {
+        const image = make('img');
+        image.src = cover.currentSrc || cover.src;
+        image.alt = '';
+        button.append(image);
+      }
+      button.append(make('span', '', projectTitle));
+      button.addEventListener('click', () => {
+        dialog.close();
+        opener.click();
+      });
+      item.append(button);
+      list.append(item);
+    });
+
+    const contact = make('button', 'service-dialog-contact', english ? 'Talk about my project' : 'Falar sobre meu projeto');
+    contact.type = 'button';
+    contact.addEventListener('click', () => {
+      dialog.close();
+      openProjectContactModal();
+    });
+    dialog.append(close, title, copy);
+    if (list.children.length) {
+      dialog.append(make('h3', '', english ? 'See it in these projects' : 'Veja nestes projetos'), list);
+    }
+    dialog.append(contact);
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right
+        && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      const brandCursor = dialog.querySelector(':scope > .brand-cursor');
+      if (brandCursor) document.body.prepend(brandCursor);
+      dialog.remove();
+    });
+    document.body.append(dialog);
+    const brandCursor = document.querySelector('body > .brand-cursor');
+    if (
+      brandCursor
+      && window.matchMedia('(hover:hover) and (pointer:fine)').matches
+      && !window.matchMedia('(prefers-reduced-motion:reduce)').matches
+    ) dialog.append(brandCursor);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
   function enhanceServices() {
     const work = document.querySelector('.work');
     if (!work) return;
@@ -1040,7 +1200,6 @@
           ['03', 'PACKAGING', 'For launching a product or refreshing a line. From layout to production-ready dielines, with 3D visualization before printing.'],
           ['04', 'SOCIAL MEDIA DESIGN', 'For brands that post often but feel every post belongs to someone else. Art direction and templates that keep it consistent.'],
         ],
-        extras: ['Art direction', 'Typography', 'Print design', 'Packaging', '3D mockups', 'Social media', 'Generative AI', 'Editorial design', 'Motion design', 'Image retouching'],
       }
       : {
         label: '02 / SERVIÇOS',
@@ -1052,7 +1211,6 @@
           ['03', 'EMBALAGENS', 'Para quem vai lançar um produto ou renovar uma linha. Do layout à faca pronta para produção, com visualização em 3D antes de imprimir.'],
           ['04', 'DESIGN PARA REDES SOCIAIS', 'Para quem publica sempre, mas sente que cada post parece de uma marca diferente. Direção de arte e modelos que mantêm a unidade.'],
         ],
-        extras: ['Direção de Arte', 'Tipografia', 'Impressos', 'Embalagens', 'Mockups 3D', 'Mídias Sociais', 'IA Generativa', 'Editorial', 'Motion Design', 'Tratamento de Imagem'],
       };
     const signature = `${document.documentElement.lang}|${copy.title}`;
     if (section.dataset.copySignature === signature && section.querySelector('.services-title')) return;
@@ -1070,7 +1228,7 @@
     intro.textContent = copy.intro;
     const grid = document.createElement('div');
     grid.className = 'services-grid';
-    copy.services.forEach(([number, name, description]) => {
+    copy.services.forEach(([number, name, description], index) => {
       const article = document.createElement('article');
       const meta = document.createElement('span');
       meta.className = 'service-number';
@@ -1080,15 +1238,26 @@
       const detail = document.createElement('p');
       detail.className = 'service-description';
       detail.textContent = description;
-      article.append(meta, heading, detail);
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'service-open';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-label', `${english ? 'Learn more about' : 'Saiba mais sobre'} ${name}`);
+      trigger.addEventListener('click', () => openServiceDetail(MAIN_SERVICE_DETAILS[index]));
+      article.append(meta, heading, detail, trigger);
       grid.append(article);
     });
     const extras = document.createElement('div');
     extras.className = 'services-extras';
     const extrasList = document.createElement('ul');
-    copy.extras.forEach((item) => {
+    SERVICE_DETAILS.forEach((service) => {
       const listItem = document.createElement('li');
-      listItem.textContent = item;
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      [trigger.textContent] = english ? service.en : service.pt;
+      trigger.addEventListener('click', () => openServiceDetail(service));
+      listItem.append(trigger);
       extrasList.append(listItem);
     });
     extras.append(extrasList);

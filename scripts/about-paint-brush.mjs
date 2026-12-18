@@ -23,5 +23,7 @@ export function patchAboutBrush(bundle) {
   return (bundle.slice(0, start)
     + brush.replace('encodeURIComponent(a)', 'encodeURIComponent(portfolioAboutPaintMask(a,r))')
     + bundle.slice(end))
+    // 80% of the original 82px radius, so the stroke covers less of the title.
+    .replace('ref:b({radius:82,modeRef:t})', 'ref:b({radius:65.6,modeRef:t})')
     + '\n' + portfolioAboutPaintMask.toString() + '\n';
 }
