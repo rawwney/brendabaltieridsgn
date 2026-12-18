@@ -4258,3 +4258,26 @@ html {
     transition-duration: .01ms !important;
   }
 }
+
+/* Copy para clientes: descrição dos serviços e parágrafos do Sobre */
+.services-grid .service-description {
+  max-width: 34ch;
+  margin: clamp(18px, 1.6vw, 28px) 0 0;
+  font-size: clamp(15px, 1.05vw, 19px);
+  line-height: 1.35;
+}
+
+/* Texto do Sobre em tamanho de leitura */
+.about .about-photo-layout .about-copy > p {
+  max-width: 62ch;
+  font-size: clamp(17px, 1.3vw, 25px);
+  line-height: 1.42;
+  white-space: pre-line;
+}
+
+/* Título do contato em duas linhas */
+.contact-panel-title { max-width: 11em; }
+
+@media (max-width: 760px) {
+  .contact-panel-title { font-size: clamp(24px, 7.6vw, 54px); }
+}

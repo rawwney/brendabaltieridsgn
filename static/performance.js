@@ -394,8 +394,8 @@
       english ? 'ABOUT ME' : 'SOBRE MIM',
     );
     const lead = english
-      ? 'I am a graphic designer focused on branding, visual identity and social media design. I start from a central concept and build visual systems that remain consistent across every format — from print to packaging, from feed to campaign. I enjoy projects where the brand is still defining itself or needs to reposition, because that is where visual structure makes the biggest difference. I work remotely with brands in Brazil and abroad.'
-      : 'Sou designer gráfica focada em branding, identidade visual e design para redes sociais. Trabalho a partir de um conceito central e construo sistemas visuais que se mantêm consistentes em qualquer formato — do impresso à embalagem, do feed à campanha. Gosto de projetos onde a marca ainda está se definindo ou precisa se reposicionar, porque é onde a estrutura visual faz mais diferença. Trabalho remoto, atendendo marcas no Brasil e fora.';
+      ? 'I am Brenda, a graphic designer based in São Paulo. For 6 years I have worked on branding, visual identity, packaging and campaigns, in agencies, companies and independent projects.\n\nI start by looking for the idea that holds the brand together. The typography, the colors and the rules that make a business card, a package and a post feel like one family all come from it.\n\nI also know the production side: dielines, folds, paper and finishes come up early, before they become a problem at the printer.\n\nI work remotely with clients in Brazil and abroad.'
+      : 'Sou a Brenda, designer gráfica em São Paulo. Há 6 anos trabalho com branding, identidade visual, embalagens e campanhas, em agências, empresas e projetos independentes.\n\nComeço procurando a ideia que sustenta a marca. Dela saem a tipografia, as cores e as regras que fazem um cartão, uma embalagem e um post parecerem da mesma família.\n\nTambém conheço o lado da produção: faca, dobra, papel e acabamento entram na conversa cedo, antes de virarem problema na gráfica.\n\nAtendo a distância, no Brasil e em outros países.';
     const paragraph = copy.querySelector(':scope > p');
     const small = copy.querySelector(':scope > small');
     if (paragraph && paragraph.textContent !== lead) paragraph.textContent = lead;
@@ -831,17 +831,17 @@
     const english = document.documentElement.lang.startsWith('en');
     const copy = english
       ? {
-        headline: 'CONCEPT. CONSISTENCY. PRESENCE.',
-        headlineLines: ['CONCEPT. CONSISTENCY.', 'PRESENCE.'],
-        subhead: 'I create consistent visual systems for brands, spanning branding, visual identity, social media design, packaging and editorial projects.',
-        primary: 'I HAVE A PROJECT',
+        headline: 'BRANDS YOU RECOGNIZE BEFORE YOU SEE THE LOGO.',
+        headlineLines: ['BRANDS YOU RECOGNIZE', 'BEFORE YOU SEE THE LOGO.'],
+        subhead: 'I create visual identities and packaging for people launching a brand or repositioning the one they have. You work directly with me, from the first conversation to the final files.',
+        primary: 'DISCUSS MY PROJECT',
         secondary: 'VIEW PROJECTS ↓',
       }
       : {
-        headline: 'CONCEITO, CONSISTÊNCIA E PRESENÇA.',
-        headlineLines: ['CONCEITO, CONSISTÊNCIA E', 'PRESENÇA.'],
-        subhead: 'Sistemas visuais consistentes para marcas, do branding e identidade visual ao design para redes sociais, embalagens e projetos editoriais.',
-        primary: 'TENHO UM PROJETO',
+        headline: 'MARCAS RECONHECÍVEIS ANTES MESMO DO LOGOTIPO.',
+        headlineLines: ['MARCAS RECONHECÍVEIS', 'ANTES MESMO DO LOGOTIPO.'],
+        subhead: 'Crio identidades visuais e embalagens para quem está lançando uma marca ou precisa reposicionar a que já tem. Você trata direto comigo, da primeira conversa aos arquivos finais.',
+        primary: 'FALAR SOBRE MEU PROJETO',
         secondary: 'VER PROJETOS ↓',
       };
     const signature = `${document.documentElement.lang}|${copy.headline}`;
@@ -965,8 +965,8 @@
         mega.after(intro);
       }
       const text = english
-        ? 'Projects where I built the visual system from scratch or carried it into new formats.'
-        : 'Projetos onde construí o sistema visual do zero ou o levei a novos formatos.';
+        ? 'Identities, packaging and campaigns made between 2024 and 2026. Each project covers what needed solving and the decisions I made.'
+        : 'Identidades, embalagens e campanhas feitas entre 2024 e 2026. Em cada projeto, conto o que precisava ser resolvido e as decisões que tomei.';
       if (intro.textContent !== text) intro.textContent = text;
     }
   }
@@ -988,24 +988,24 @@
       ? {
         label: '02 / SERVICES',
         title: 'WHAT I DO',
-        intro: 'Four core practices connected from concept through application.',
+        intro: 'Bring me in for the whole project or for a single stage.',
         services: [
-          ['01', 'BRANDING'],
-          ['02', 'VISUAL IDENTITY'],
-          ['03', 'SOCIAL MEDIA DESIGN'],
-          ['04', 'UX / UI DESIGN'],
+          ['01', 'BRANDING', 'For brands starting out or changing their position in the market. Concept, visual direction and brand guidelines.'],
+          ['02', 'VISUAL IDENTITY', 'For brands that know who they are and need to give it form. Logo, typography, color and rules your team and suppliers can apply.'],
+          ['03', 'PACKAGING', 'For launching a product or refreshing a line. From layout to production-ready dielines, with 3D visualization before printing.'],
+          ['04', 'SOCIAL MEDIA DESIGN', 'For brands that post often but feel every post belongs to someone else. Art direction and templates that keep it consistent.'],
         ],
         extras: ['Art direction', 'Typography', 'Print design', 'Packaging', '3D mockups', 'Social media', 'Generative AI', 'Editorial design', 'Motion design', 'Image retouching'],
       }
       : {
         label: '02 / SERVIÇOS',
         title: 'O QUE EU FAÇO',
-        intro: 'Quatro frentes principais conectadas do conceito à aplicação.',
+        intro: 'Você pode me chamar para o projeto completo ou só para uma etapa.',
         services: [
-          ['01', 'BRANDING'],
-          ['02', 'IDENTIDADE VISUAL'],
-          ['03', 'DESIGN PARA REDES SOCIAIS'],
-          ['04', 'UX / UI DESIGN'],
+          ['01', 'BRANDING', 'Para quem está começando ou quer mudar de posição no mercado. Conceito, direção visual e guia de marca.'],
+          ['02', 'IDENTIDADE VISUAL', 'Para quem já sabe o que a marca é e precisa dar forma a ela. Logotipo, tipografia, cores e regras que sua equipe e seus fornecedores conseguem aplicar.'],
+          ['03', 'EMBALAGENS', 'Para quem vai lançar um produto ou renovar uma linha. Do layout à faca pronta para produção, com visualização em 3D antes de imprimir.'],
+          ['04', 'DESIGN PARA REDES SOCIAIS', 'Para quem publica sempre, mas sente que cada post parece de uma marca diferente. Direção de arte e modelos que mantêm a unidade.'],
         ],
         extras: ['Direção de Arte', 'Tipografia', 'Impressos', 'Embalagens', 'Mockups 3D', 'Mídias Sociais', 'IA Generativa', 'Editorial', 'Motion Design', 'Tratamento de Imagem'],
       };
@@ -1025,14 +1025,17 @@
     intro.textContent = copy.intro;
     const grid = document.createElement('div');
     grid.className = 'services-grid';
-    copy.services.forEach(([number, name]) => {
+    copy.services.forEach(([number, name, description]) => {
       const article = document.createElement('article');
       const meta = document.createElement('span');
       meta.className = 'service-number';
       meta.textContent = `${english ? 'SERVICE' : 'SERVIÇO'} ${String(number)}`;
       const heading = document.createElement('h3');
       heading.textContent = name;
-      article.append(meta, heading);
+      const detail = document.createElement('p');
+      detail.className = 'service-description';
+      detail.textContent = description;
+      article.append(meta, heading, detail);
       grid.append(article);
     });
     const extras = document.createElement('div');
@@ -1083,8 +1086,8 @@
       (gif || heading).after(intro);
     }
     const text = english
-      ? 'Available for new branding, visual identity and social media design projects.'
-      : 'Disponível para novos projetos de branding, identidade visual e design para redes sociais.';
+      ? 'Available for new branding, visual identity, packaging and social media projects.'
+      : 'Disponível para novos projetos de branding, identidade visual, embalagens e redes sociais.';
     if (intro.textContent !== text) intro.textContent = text;
   }
 
@@ -1153,10 +1156,10 @@
     const eyebrowText = english
       ? 'CONTACT / NEW PROJECTS / COLLABORATIONS'
       : 'CONTATO / NOVOS PROJETOS / COLABORAÇÕES';
-    const titleText = english ? 'TELL ME YOUR IDEA.' : 'ME CONTA SUA IDEIA.';
+    const titleText = english ? 'TELL ME WHAT YOU ARE CREATING.' : 'ME CONTA O QUE VOCÊ ESTÁ CRIANDO.';
     const copyText = english
-      ? "If you are building a brand, repositioning a project or need a more consistent visual direction, send me a message and let's talk."
-      : 'Se você está construindo uma marca, reposicionando um projeto ou precisa de uma direção visual mais consistente, me envie uma mensagem e vamos conversar.';
+      ? "A new brand, a repositioning, packaging to launch. Write to me with what you need and when you need it. A short message is enough to start."
+      : 'Uma marca nova, um reposicionamento, uma embalagem para lançar. Me escreva com o que você precisa e para quando. Uma mensagem curta já basta para começar.';
 
     // This enhancer also runs from the global MutationObserver. Replacing the
     // same text node on every pass would schedule another mutation forever and
