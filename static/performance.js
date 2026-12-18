@@ -2268,6 +2268,7 @@
     enhanceProjects();
     enhanceSiteNarrative();
     enhanceLinkArrows();
+    enhanceRenderTiles();
     syncPageIsolation();
     changedHeroes.forEach((hero) => {
       if (hero.isConnected) enhanceSpatialHeroElement(hero);
@@ -2282,6 +2283,80 @@
     changedEducation.forEach((section) => {
       if (section.isConnected) enhanceEducationSection(section);
     });
+  });
+
+  // High-resolution renders: loops play only while visible, and each tile opens
+  // the original film (4K on desktop, 1080p on phones) in a full-screen dialog.
+  const renderMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const renderVisibility = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting && !renderMotionQuery.matches && !document.querySelector('.render-view')) {
+        target.muted = true;
+        target.play().catch(() => {});
+      } else target.pause();
+    });
+  }, { threshold: 0.15 });
+
+  function enhanceRenderTiles() {
+    document.querySelectorAll('.render-tile video:not([data-render-ready])').forEach((video) => {
+      video.dataset.renderReady = 'true';
+      renderVisibility.observe(video);
+    });
+  }
+
+  function openRender(tile) {
+    const english = document.documentElement.lang.startsWith('en');
+    const dialog = document.createElement('dialog');
+    dialog.className = 'render-view';
+    dialog.setAttribute('aria-label', tile.getAttribute('aria-label') || 'Render 3D');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'render-view-close';
+    close.textContent = english ? 'Close' : 'Fechar';
+    const film = document.createElement('video');
+    film.src = `${tile.dataset.render}-${window.innerWidth > 760 ? '4k' : '1080'}.mp4`;
+    film.poster = `${tile.dataset.render}.webp`;
+    film.controls = true;
+    film.muted = true;
+    film.playsInline = true;
+    film.setAttribute('playsinline', '');
+    dialog.append(close, film);
+    document.body.append(dialog);
+
+    const loops = [...document.querySelectorAll('.render-tile video')];
+    loops.forEach((video) => video.pause());
+    // The project popup also listens for Escape, Tab and arrows; keep those keys here.
+    const onKey = (event) => {
+      if (!['Escape', 'Tab', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.stopImmediatePropagation();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+      window.removeEventListener('keydown', onKey, true);
+      film.pause();
+      film.removeAttribute('src');
+      film.load();
+      dialog.remove();
+      // Observing again reports the current visibility, which resumes the loops.
+      loops.filter((video) => video.isConnected).forEach((video) => {
+        renderVisibility.unobserve(video);
+        renderVisibility.observe(video);
+      });
+      if (tile.isConnected) tile.focus({ preventScroll: true });
+    });
+    dialog.showModal();
+    if (!renderMotionQuery.matches) film.play().catch(() => {});
+  }
+
+  document.addEventListener('click', (event) => {
+    const tile = event.target instanceof Element && event.target.closest('.render-tile');
+    if (tile) openRender(tile);
   });
 
   // Let React finish hydrating the static document before adding the
